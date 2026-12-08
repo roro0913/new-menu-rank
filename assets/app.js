@@ -358,6 +358,7 @@ function cardHTML(it, co) {
   return `<article class="card" id="card-${esc(it.id)}" data-id="${esc(it.id)}">
     ${photo ? `<figure class="card-photo">
       <img src="${esc(photo)}" alt="${esc(it.name)}" width="480" height="300" loading="lazy" decoding="async">
+      ${(window.NMR_CREDIT || {})[it.id] ? `<figcaption class="photo-src" title="${esc((window.NMR_CREDIT || {})[it.id].label)}">${t("사진", "Photo")}: <a href="credits.html">${esc((window.NMR_CREDIT || {})[it.id].label)}</a></figcaption>` : ""}
     </figure>` : ""}
     <div class="card-head">
       <span class="rank${medal ? " medal" : ""}" aria-label="${it.rank}${t("위", "")}">${medal || it.rank}</span>
