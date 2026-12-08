@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신메뉴 랭킹 · 오늘의 신상</title>
+<meta name="description" content="인스타·유튜브에서 난리 난 2026년 겨울 신메뉴를 브랜드별로 비교한 랭킹 매거진. 투도우펀, 카페 오뎅탕·떡볶이, 과일 모찌, 머랭롤, 편의점 신상까지 맛 판정·호불호·추천 대상을 한 장에.">
+<meta name="theme-color" content="#fff8f0">
+<meta property="og:title" content="신메뉴 랭킹 · 오늘의 신상">
+<meta property="og:description" content="줄 서기 전에 순위부터. 2026년 12월 SNS 바이럴 신메뉴 10테마 비교.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍜</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#list">본문으로 바로가기</a>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="신메뉴 랭킹 홈">
+    <span class="brand-mark" aria-hidden="true">🍜</span>
+    <span class="brand-text">신메뉴 랭킹<small>오늘의 신상</small></span>
+  </a>
+  <p class="topbar-meta"><span class="live-dot" aria-hidden="true"></span><span id="updatedAt">2026.12.08</span> 기준</p>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow">SNS 신상 도장깨기 · 랭킹 매거진</p>
+    <h1>줄 서기 전에,<br><em>순위부터</em> 보자</h1>
+    <p class="lede">인스타·유튜브에서 난리 난 요즘 신메뉴를 브랜드별로 모았어요. <b>추천 별점</b>·맛·식감·가격·판매처 지도까지 한 장에. 헛걸음하지 않게 <b>오픈런·시즌 한정·상시 판매</b> 배지도 붙였습니다.</p>
+    <div class="hero-stats" id="heroStats" aria-label="수록 현황"></div>
+    <p class="hero-note">※ 가격·판매 여부는 2026년 12월 8일 확인 기준이며, 매장·시점에 따라 달라질 수 있어요.</p>
+  </section>
+
+  <section class="controls" aria-label="검색과 테마 필터">
+    <div class="search">
+      <span class="search-icon" aria-hidden="true">🔎</span>
+      <input id="search" type="search" inputmode="search" autocomplete="off" placeholder="메뉴명 · 브랜드로 검색 (예: 오뎅탕, 한정선)" aria-label="메뉴명 또는 브랜드 검색">
+      <button id="clearSearch" class="search-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+    <div class="quickfilters" id="quickFilters" aria-label="빠른 필터"></div>
+    <div class="chips" id="chips" role="tablist" aria-label="테마 선택"></div>
+  </section>
+
+  <p class="result-line" id="resultLine" hidden></p>
+
+  <div id="list" class="list" aria-live="polite"></div>
+
+  <section class="tips" id="tips">
+    <h2 class="section-title">내돈내산 실패 방지 팁</h2>
+    <div class="tip-grid">
+      <article class="tip">
+        <span class="tip-no">01</span>
+        <h3>카페 분식은 미리 주문</h3>
+        <p>떡볶이·어묵탕은 조리 대기 10~25분. 앱 픽업 주문으로 시간을 아끼고, 매장별 판매 여부는 방문 전 앱에서 확인하세요.</p>
+      </article>
+      <article class="tip">
+        <span class="tip-no">02</span>
+        <h3>편의점은 입고일이 하루 이틀 다름</h3>
+        <p>브랜드 발표일과 매장 입고일은 달라요. CU·GS25·세븐일레븐 앱의 재고 조회를 먼저 쓰면 헛걸음을 줄일 수 있어요.</p>
+      </article>
+      <article class="tip">
+        <span class="tip-no">03</span>
+        <h3>오픈런은 '대기 접수'가 진짜 시작</h3>
+        <p>한정선·고디바 모찌·새들러하우스는 판매 시작보다 현장 대기 접수가 일찍 마감됩니다. 오픈 1~2시간 전 접수 상황을 보세요.</p>
+      </article>
+      <article class="tip">
+        <span class="tip-no">04</span>
+        <h3>생과일 디저트는 당일 섭취</h3>
+        <p>과일 모찌·머랭롤은 생과일과 생크림이 들어가 유통기한이 짧아요. 선물용이면 받는 날에 맞춰 주문하세요.</p>
+      </article>
+      <article class="tip">
+        <span class="tip-no">05</span>
+        <h3>국물은 다 마시지 않기</h3>
+        <p>메가 컵어묵탕 1회분 나트륨은 2,631mg. 어묵만 건져 먹고 국물은 남기는 게 하루 나트륨 관리에 낫습니다.</p>
+      </article>
+      <article class="tip">
+        <span class="tip-no">06</span>
+        <h3>시즌 메뉴는 재료 소진 시 종료</h3>
+        <p>겨울 한정은 판매 기간이 공지되지 않는 경우가 많아요. 먹고 싶은 메뉴는 12월 안에, 늦어도 1월 초까지.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="howto">
+    <h2 class="section-title">이 사이트 읽는 법</h2>
+    <ul>
+      <li><b>추천 별점(★)</b>은 공개 후기·판매량·가격을 종합해 편집자가 매긴 <b>5점 만점 참고 점수</b>입니다. 실제 이용자 평점 집계가 아니에요.</li>
+      <li><b>가격</b>은 공식 공지·보도·메뉴판에서 확인된 값만 적었고, 확인되지 않으면 <b>‘가격 미확인’</b>으로 표시했습니다. 범위 가격은 최저가 기준으로 ‘5천 원 이하’ 필터에 걸립니다.</li>
+      <li><b>배지</b>는 🔥 오픈런·풍절주의 / ⏰ 시즌 한정 / 🏪 상시·지점 다수로 판매 성격을 구분한 것입니다.</li>
+      <li><b>호평·주의</b>는 공개된 시식 후기와 보도에서 반복되는 내용을 요약한 것이며, 모든 사람의 입맛을 대변하지는 않습니다.</li>
+      <li><b>♡ 찜 · ✅ 먹어봄</b>은 이 브라우저(localStorage)에만 저장되고 서버로 보내지 않아요. <b>🧺 먹킷리스트</b>에서 모아 보고 카톡 공유용으로 복사할 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <span class="footer-logo">🍜 신메뉴 랭킹</span>
+      <p>기준일 <b id="footerDate">2026.12.08</b> · 제작 roro0913</p>
+    </div>
+    <p class="footer-fine">출처: 각 브랜드 공식 공지·보도자료, 국내 언론 보도, 공개 블로그·커뮤니티 시식 후기. 가격과 판매 여부는 방문 시점에 다시 확인해 주세요. 본 사이트는 광고·제휴 없이 개인이 정리한 참고 자료입니다.</p>
+  </footer>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <header class="drawer-head">
+    <div>
+      <h2 id="drawerTitle">🧺 내 먹킷리스트</h2>
+      <p>찜과 먹어봄은 이 기기에만 저장돼요</p>
+    </div>
+    <button type="button" class="drawer-close" id="drawerClose" aria-label="먹킷리스트 닫기">✕</button>
+  </header>
+  <div class="drawer-body" id="drawerBody"></div>
+  <footer class="drawer-foot">
+    <button type="button" class="btn-primary" id="copyKit">📋 카톡 공유용 복사</button>
+    <button type="button" class="btn-quiet" id="clearKit">비우기</button>
+  </footer>
+</aside>
+
+<button type="button" class="fab" id="fab" aria-label="내 먹킷리스트 열기">
+  <span class="fab-icon" aria-hidden="true">🧺</span>
+  <span class="fab-text">먹킷리스트</span>
+  <span class="fab-count" id="fabCount">0</span>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
