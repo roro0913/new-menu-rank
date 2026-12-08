@@ -442,6 +442,8 @@ body[data-lang="en"] .hero h1{letter-spacing:-.03em}
 
 /* ---------------- responsive ---------------- */
 @media (max-width:429px){
+  .hero-stats{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+  .stat{justify-content:center}
   .country .cn{display:none}
   .brand-text small{max-width:154px}
   .price{max-width:46%}
