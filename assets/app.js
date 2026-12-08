@@ -242,6 +242,7 @@ function renderHero() {
     [cheap, pick(co.cheapLabel)],
     [co.updated.slice(5).replace("-", "."), t("업데이트", "updated")]
   ];
+  $("#heroStats").setAttribute("aria-label", t("수록 현황", "Collection stats"));
   $("#heroStats").innerHTML = stats
     .map(([n, label]) => `<div class="stat"><b>${esc(n)}</b><span>${esc(label)}</span></div>`)
     .join("");
@@ -254,6 +255,9 @@ function renderControls() {
   input.placeholder = pick(co.searchHint);
   input.setAttribute("aria-label", t("메뉴 검색", "Search menus"));
   $("#clearSearch").setAttribute("aria-label", t("검색어 지우기", "Clear search"));
+  $("#quickFilters").setAttribute("aria-label", t("빠른 필터", "Quick filters"));
+  $("#chips").setAttribute("aria-label", t("채널 선택", "Channel filter"));
+  $(".skip").textContent = t("본문으로 바로가기", "Skip to content");
 
   const qf = $("#quickFilters");
   qf.innerHTML = quickDefs(co).map((d) => {
