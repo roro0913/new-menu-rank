@@ -166,12 +166,24 @@ function mapButtons(item) {
 }
 
 /* ---------- header ---------- */
+/* 국기 — 이모지 국기는 Windows/일부 브라우저에서 'KR' 글자로 보여서 작은 SVG로 그린다 */
+const FLAG_SVG = {
+  kr: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5" fill="#CD2E3A"/><path d="M10 10a5 5 0 0 0 10 0z" fill="#0047A0"/><circle cx="12.5" cy="10" r="2.5" fill="#CD2E3A"/><circle cx="17.5" cy="10" r="2.5" fill="#0047A0"/><g fill="#1B1B1B"><rect x="4" y="4" width="5" height="1" /><rect x="4" y="6.2" width="5" height="1"/><rect x="21" y="4" width="5" height="1"/><rect x="21" y="6.2" width="5" height="1"/><rect x="4" y="13" width="5" height="1"/><rect x="4" y="15.2" width="5" height="1"/><rect x="21" y="13" width="5" height="1"/><rect x="21" y="15.2" width="5" height="1"/></g></svg>',
+  jp: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5" fill="#BC002D"/></svg>',
+  cn: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#DE2910"/><path d="M6 3.2l1.05 2.3 2.45.25-1.85 1.7.55 2.45L6 8.65 3.8 9.9l.55-2.45L2.5 5.75l2.45-.25z" fill="#FFDE00"/><g fill="#FFDE00"><circle cx="11.4" cy="3.6" r="0.85"/><circle cx="13.4" cy="5.4" r="0.85"/><circle cx="13.4" cy="8" r="0.85"/><circle cx="11.4" cy="9.8" r="0.85"/></g></svg>',
+  tw: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#FE0000"/><rect width="15" height="10" fill="#000095"/><circle cx="7.5" cy="5" r="3.1" fill="#fff"/><circle cx="7.5" cy="5" r="2" fill="#000095"/><circle cx="7.5" cy="5" r="1.2" fill="#fff"/></svg>',
+  th: '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#A51931"/><rect y="3.33" width="30" height="13.34" fill="#F4F5F8"/><rect y="6.67" width="30" height="6.66" fill="#2D2A4A"/></svg>'
+};
+function flagHTML(code) {
+  return `<span class="flag" aria-hidden="true">${FLAG_SVG[code] || ""}</span>`;
+}
+
 function renderCountries() {
   const bar = $("#countryBar");
   bar.innerHTML = ORDER.filter((c) => DATA[c]).map((c) => {
     const co = DATA[c];
     return `<button type="button" class="country" data-country="${c}" aria-current="${state.country === c}" lang="${state.lang}">
-      <span class="flag" aria-hidden="true">${co.flag}</span><span class="cname">${esc(pick(co.name))}</span><span class="cn">${co.items.length}</span>
+      ${flagHTML(c)}<span class="cname">${esc(pick(co.name))}</span><span class="cn">${co.items.length}</span>
     </button>`;
   }).join("");
 
@@ -179,7 +191,7 @@ function renderCountries() {
   if (foot) {
     foot.innerHTML = ORDER.filter((c) => DATA[c]).map((c) => {
       const co = DATA[c];
-      return `<button type="button" data-country="${c}" aria-current="${state.country === c}">${co.flag} ${esc(pick(co.name))} <span aria-hidden="true">·</span> ${co.items.length}</button>`;
+      return `<button type="button" data-country="${c}" aria-current="${state.country === c}">${flagHTML(c)} ${esc(pick(co.name))} <span aria-hidden="true">·</span> ${co.items.length}</button>`;
     }).join("");
   }
 }
