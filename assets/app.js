@@ -235,6 +235,11 @@ function renderHero() {
   $("#heroLede").textContent = pick(co.hero.lede);
   $("#heroNote").textContent = pick(co.hero.note);
 
+  const rate = co.currency;
+  $("#rateLine").textContent = rate.code === "KRW"
+    ? t("💱 가격은 원화(KRW) 표기 그대로", "💱 Prices are listed in KRW")
+    : `💱 ${t("기준 환율", "Rate")} ${pick(rate.label)}${rate.note ? ` · ${pick(rate.note)}` : ""}`;
+
   const cheap = co.items.filter((it) => !it.price.unknown && it.price.min <= co.cheapMax).length;
   const stats = [
     [co.themes.length, pick(co.themesLabel)],
