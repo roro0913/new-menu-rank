@@ -353,8 +353,12 @@ function cardHTML(it, co) {
     : /[\u3040-\u30ff\u4e00-\u9fff]/.test(local) ? "ja" : "ko";
 
   const enName = state.lang === "en" && it.en && local ? `<span class="localname" lang="en">${esc(it.en)}</span>` : "";
+  const photo = (window.NMR_IMG || {})[it.id] || "";
 
   return `<article class="card" id="card-${esc(it.id)}" data-id="${esc(it.id)}">
+    ${photo ? `<figure class="card-photo">
+      <img src="${esc(photo)}" alt="${esc(it.name)}" width="480" height="300" loading="lazy" decoding="async">
+    </figure>` : ""}
     <div class="card-head">
       <span class="rank${medal ? " medal" : ""}" aria-label="${it.rank}${t("위", "")}">${medal || it.rank}</span>
       <div class="card-title">
