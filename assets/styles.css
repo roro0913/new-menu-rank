@@ -462,8 +462,12 @@ body.drawer-open{overflow:hidden}
 }
 
 /* ---------- responsive ---------- */
-@media (min-width:600px){
-  .notes{grid-template-columns:1fr 1fr}
+@media (max-width:430px){
+  .fab-text{display:none}
+  .fab{padding:11px 12px; gap:6px}
+  .fab-icon{font-size:18px}
+}
+@media (min-width:600px){  .notes{grid-template-columns:1fr 1fr}
   .tip-grid{grid-template-columns:1fr 1fr}
 }
 @media (min-width:760px){
