@@ -251,5 +251,25 @@ window.NMR_CREDIT = {
  "tw:seven-7": {
   "label": "Wikimedia Commons",
   "page": "https://commons.wikimedia.org/wiki/File:%E3%83%9E%E3%83%AB%E3%82%B7%E3%83%B3%E3%83%97%E3%83%AA%E3%83%B3_%E3%83%90%E3%83%8B%E3%83%A9%E3%83%97%E3%83%AA%E3%83%B3.jpg"
+ },
+ "jp:seven-12": {
+  "label": "세븐일레븐 공식",
+  "page": "https://www.sej.co.jp/products/a/item/113328/"
+ },
+ "jp:seven-13": {
+  "label": "세븐일레븐 공식",
+  "page": "https://www.sej.co.jp/products/a/item/113410/"
+ },
+ "jp:lawson-10": {
+  "label": "로손 공식",
+  "page": "https://www.lawson.co.jp/recommend/original/detail/1535904_1996.html"
+ },
+ "jp:lawson-11": {
+  "label": "로손 공식",
+  "page": "https://www.lawson.co.jp/recommend/original/detail/1535901_1996.html"
+ },
+ "jp:family-10": {
+  "label": "패밀리마트 공식",
+  "page": "https://www.family.co.jp/goods/dessert/1955620.html"
  }
 };

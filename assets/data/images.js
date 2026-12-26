@@ -1,4 +1,4 @@
-/* 사진 매핑 — 5개국 243개 메뉴 → assets/images/*.jpg (자동 생성) */
+/* 사진 매핑 — 5개국 243개 메뉴 + 지난 시즌 아카이브 5개 → assets/images/*.jpg (자동 생성) */
 window.NMR_IMG = {
   "cn:bakery-1": "assets/images/half-baked-cheese.jpg",
   "cn:bakery-2": "assets/images/oreo-cheesecake.jpg",
@@ -59,6 +59,7 @@ window.NMR_IMG = {
   "jp:donki-7": "assets/images/honey-butter-almond.jpg",
   "jp:donki-8": "assets/images/jp-donki-kkobuk-chip.jpg",
   "jp:family-1": "assets/images/jp-family-eclair.jpg",
+  "jp:family-10": "assets/images/jp-family-choco-canele.jpg",
   "jp:family-2": "assets/images/jp-family-choco-berry.jpg",
   "jp:family-3": "assets/images/jp-family-triple-choco.jpg",
   "jp:family-4": "assets/images/jp-family-shortcake.jpg",
@@ -76,6 +77,8 @@ window.NMR_IMG = {
   "jp:gift-7": "assets/images/jp-gift-raisin-sand.jpg",
   "jp:gift-8": "assets/images/jp-gift-bake-cheese.jpg",
   "jp:lawson-1": "assets/images/jp-lawson-petit-noel.jpg",
+  "jp:lawson-10": "assets/images/jp-lawson-godiva-montblanc.jpg",
+  "jp:lawson-11": "assets/images/jp-lawson-rare-cheesecake.jpg",
   "jp:lawson-2": "assets/images/jp-lawson-double-tart.jpg",
   "jp:lawson-3": "assets/images/jp-lawson-fondant-financier.jpg",
   "jp:lawson-4": "assets/images/jp-lawson-doramochi.jpg",
@@ -96,6 +99,8 @@ window.NMR_IMG = {
   "jp:seven-1": "assets/images/jp-seven-cream-shu.jpg",
   "jp:seven-10": "assets/images/jp-seven-double-shu.jpg",
   "jp:seven-11": "assets/images/jp-seven-creamy-pudding.jpg",
+  "jp:seven-12": "assets/images/jp-seven-two-cream-shu.jpg",
+  "jp:seven-13": "assets/images/jp-seven-montblanc.jpg",
   "jp:seven-2": "assets/images/jp-seven-mazemaze.jpg",
   "jp:seven-3": "assets/images/jp-seven-kamakura.jpg",
   "jp:seven-4": "assets/images/jp-seven-21choco.jpg",

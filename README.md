@@ -4,7 +4,7 @@
 나라를 고르면 그 나라의 채널·환율·빠른 필터·먹킷리스트가 통째로 바뀝니다.
 
 - **라이브**: https://roro0913.github.io/new-menu-rank/
-- **기준일**: 2026-12-08
+- **기준일**: 2026-12-08 (🇯🇵 일본은 2026-12-26 편의점 3사 재점검판)
 - **수록**: 5개국 · 243개 (🇰🇷46 · 🇯🇵54 · 🇨🇳50 · 🇹🇼51 · 🇹🇭42)
 - **공유 링크**: `?country=jp`, `?country=th&lang=en` 처럼 나라·언어를 URL로 바로 지정할 수 있습니다.
 
@@ -13,7 +13,7 @@
 | 국가 | 채널/테마 | 수록 | 통화 | 원화 환산 기준 |
 | --- | --- | --- | --- | --- |
 | 🇰🇷 한국 | 10테마 | 46 | 원화(KRW) | 표기 가격 그대로 |
-| 🇯🇵 일본 | 6채널 | 54 | 엔(JPY) | 100엔 = 822.97원 (하나은행 2026-12-08) |
+| 🇯🇵 일본 | 6채널 | 54 | 엔(JPY) | 100엔 = 828.16원 (하나은행 2026-12-26) |
 | 🇨🇳 중국 | 6채널 | 50 | 위안(CNY) | 1¥ = 197.93원 (2026-12-08) |
 | 🇹🇼 대만 | 6채널 | 51 | 대만달러(TWD) | 1 NT$ ≈ 40원 (고시 39.80원) |
 | 🇹🇭 태국 | 5채널 | 42 | 바트(THB) | 1바트 = 38.95원 (2026-12-08) |
@@ -31,7 +31,7 @@
 
 ### 2. 카드
 - **카드 상단 음식 사진** — 243개 항목 전부에 실제 메뉴에 맞는 사진(`loading="lazy"`, 16:10 크롭). 사진이 없어도 레이아웃이 흔들리지 않게 고정 비율
-  - 38장은 **브랜드 공식 사이트·공식 보도자료**(세븐일레븐·로손·패밀리마트·돈키호테·도쿄바나나·웨이룽 등)의 실제 상품 사진이고, 카드 사진 위에 `사진: ○○ 공식` 출처 라벨이 붙습니다. 나머지는 Wikimedia Commons·Flickr의 무료 라이선스(PD·CC0·CC BY·CC BY-SA) 사진입니다.
+  - 43장은 **브랜드 공식 사이트·공식 보도자료**(세븐일레븐·로손·패밀리마트·돈키호테·도쿄바나나·웨이룽 등)의 실제 상품 사진이고, 카드 사진 위에 `사진: ○○ 공식` 출처 라벨이 붙습니다. 나머지는 Wikimedia Commons·Flickr의 무료 라이선스(PD·CC0·CC BY·CC BY-SA) 사진입니다.
   - 사진별 출처·라이선스 전문은 [`credits.html`](credits.html) 참고. 공식 이미지의 저작권은 각 브랜드에 있습니다.
 - 순위 메달(🥇🥈🥉) · 편집 추천 별점(★ 5.0) · 브랜드
 - **현지어 원문명**(일본어·중국어·태국어)과 **📋 원문 복사** — 매장에서 화면을 보여주거나 지도 검색에 붙여넣기
@@ -58,6 +58,10 @@ const ANALYTICS_CONFIG = {
 };
 ```
 
+### 5. 지난 시즌 아카이브
+- 공식 사이트에서 판매 종료가 확인된 한정·시즌 메뉴는 지우지 않고, 목록 아래 `🕰️ 지난 시즌 아카이브` 접이식 섹션으로 옮깁니다.
+- 데이터는 나라별 `archive` 배열에 `archivedAt`·`archiveReason`(ko/en)과 함께 보관하고, 메인 `items`·개수·먹킷리스트에서는 빠집니다. (2026-12-26 일본 5개: `jp:seven-1`·`jp:seven-2`·`jp:seven-8`·`jp:lawson-7`·`jp:family-5`)
+
 ## 영어 모드 범위
 
 EN은 **인터페이스 언어**입니다. 헤더·버튼·필터·배지·먹킷리스트·안내 문구·히어로·국가/채널 이름·채널 설명은 영어로 번역되어 있고, **메뉴 이름·시식평·가격 비고는 원문(한국어)을 그대로** 둡니다(243개 항목의 편집 원고를 원문으로 보존). 사이트 하단 ‘How to read this page’에 이 내용이 안내됩니다.
@@ -69,12 +73,12 @@ index.html               화면 마크업 (헤더 스위처 · 히어로 · 필�
 assets/styles.css        디자인 (모바일 퍼스트 · 나라별 액센트 · 데스크톱 3열)
 assets/app.js            국가/언어 라우터 · 필터 · 검색 · 찜/먹어봄 · 드로어 · 공유 · 분석 슬롯
 assets/data/kr.js        🇰🇷 10테마 46개 (+ tips · guide)
-assets/data/jp.js        🇯🇵 6채널 54개 (+ FX · tips · guide)
+assets/data/jp.js        🇯🇵 6채널 54개 (+ FX · tips · guide · archive 5)
 assets/data/cn.js        🇨🇳 6채널 50개 (+ FX · guide · 참고한 곳)
 assets/data/tw.js        🇹🇼 6채널 51개 (+ FX · guide)
 assets/data/th.js        🇹🇭 5채널 42개 (+ FX · guide)
-assets/data/images.js    메뉴 id → 사진 경로 매핑 (243개)
-assets/images/           카드 사진 239장 (480px JPEG, 장당 평균 29KB · 합계 약 7MB)
+assets/data/images.js    메뉴 id → 사진 경로 매핑 (243개 + 아카이브 5개)
+assets/images/           카드 사진 248장 (480px JPEG)
 credits.html             사진 출처·라이선스·원작자 목록
 .nojekyll                GitHub Pages Jekyll 처리 비활성화
 ```
@@ -83,19 +87,25 @@ credits.html             사진 출처·라이선스·원작자 목록
 
 ```js
 window.NMR["jp"] = {
-  code:"jp", flag:"🇯🇵", name:{ko:"일본", en:"Japan"}, updated:"2026-12-08",
-  currency:{code:"JPY", rate:8.2297, label:{ko:"100엔 = 822.97원", en:"100 JPY = 822.97 KRW"}},
+  code:"jp", flag:"🇯🇵", name:{ko:"일본", en:"Japan"}, updated:"2026-12-26",
+  currency:{code:"JPY", rate:8.2816, label:{ko:"100엔 = 828.16원", en:"100 JPY = 828.16 KRW"}},
   cheapMax:300, cheapLabel:{ko:"¥300 이하", en:"Under ¥300"},
   hero:{...}, guide:[...], tips:[...], sources:[],
   themes:[{id:"seven", emoji:"7️⃣", name:{ko,en}, desc:{ko,en}, note:"", basis:""}],
   items:[{
-    id:"jp:seven-1", ch:"seven", rank:1, brand:"세븐일레븐",
-    name:"크림 범벅 커스터드 슈", local:"クリームまみれのカスタードシュー",
-    price:{disp:"¥430", note:"세금 포함 ¥429.84", min:430, max:430, krwMin:3540, krwMax:3540, unknown:false},
-    rating:4.5, taste:"…", verdict:"…", good:["…"], caution:["…"], forWho:"…",
+    id:"jp:seven-12", ch:"seven", rank:1, brand:"세븐일레븐",
+    name:"토로케루 두 가지 크림 슈 (커스터드 & 휘핑)", local:"とろける２種のクリームシュー カスタードとホイップ",
+    price:{disp:"¥214", note:"세금 포함 ¥213.84 · 2026.12.26 발매", min:214, max:214, krwMin:1770, krwMax:1770, unknown:false},
+    rating:4.4, taste:"…", verdict:"…", good:["…"], caution:["…"], forWho:"…",
     badges:[{icon:"🆕", kind:"new", text:{ko:"겨울 신상", en:"New this winter"}}],
     map:{kind:"google", query:"セブンイレブン"},
     source:{label:"…", url:"…"}
+  }],
+  archive:[{
+    id:"jp:seven-1", ch:"seven", rank:1, brand:"세븐일레븐",
+    name:"크림 범벅 커스터드 슈", local:"クリームまみれのカスタードシュー",
+    price:{disp:"¥430", note:"세금 포함 ¥429.84 · 2026.12.08 발매", min:430, max:430, krwMin:3560, krwMax:3560, unknown:false},
+    archivedAt:"2026-12-26", archiveReason:{ko:"…", en:"…"}, …
   }]
 };
 ```

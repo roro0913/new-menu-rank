@@ -483,6 +483,44 @@ function renderList() {
   updateFab();
 }
 
+/* ---------- past-season archive ---------- */
+function archiveCardHTML(it) {
+  const photo = (window.NMR_IMG || {})[it.id] || "";
+  const credit = (window.NMR_CREDIT || {})[it.id];
+  const reason = pick(it.archiveReason);
+  return `<article class="archive-card" data-id="${esc(it.id)}">
+    ${photo ? `<figure class="archive-photo">
+      <img src="${esc(photo)}" alt="${esc(it.name)}" width="480" height="300" loading="lazy" decoding="async">
+      ${credit ? `<figcaption class="photo-src">${t("사진", "Photo")}: <a href="credits.html">${esc(credit.label)}</a></figcaption>` : ""}
+    </figure>` : ""}
+    <div class="archive-body">
+      <span class="archive-tag">🕰️ ${esc(String(it.archivedAt || "").replace(/-/g, "."))} ${t("판매 종료", "retired")}</span>
+      <span class="brand">${esc(it.brand)}</span>
+      <h3>${esc(it.name)}</h3>
+      ${it.local ? `<p class="archive-local" lang="ja">${esc(it.local)}</p>` : ""}
+      <p class="archive-price">${esc(it.price.disp || "")}${it.price.note ? ` · ${esc(it.price.note)}` : ""}</p>
+      ${reason ? `<p class="archive-reason">${esc(reason)}</p>` : ""}
+    </div>
+  </article>`;
+}
+
+function renderArchive() {
+  const co = cur();
+  const sec = $("#archiveSection");
+  if (!sec) return;
+  const list = co.archive || [];
+  if (!list.length) { sec.hidden = true; return; }
+  sec.hidden = false;
+  $("#archiveTitle").textContent = t("지난 시즌 아카이브", "Past-season archive");
+  $("#archiveSub").textContent = t("판매가 끝나 메인 목록에서 내려간 메뉴", "Retired items moved out of the main list");
+  $("#archiveCount").textContent = `${list.length}${t("개", "")}`;
+  $("#archiveNote").textContent = t(
+    "공식 사이트에서 판매 종료가 확인된 한정·시즌 메뉴입니다. 지우지 않고 기록으로 남겨 둡니다.",
+    "Limited or seasonal items confirmed no longer sold on the brand's official site. Kept for reference."
+  );
+  $("#archiveCards").innerHTML = list.map(archiveCardHTML).join("");
+}
+
 /* ---------- card interactions ---------- */
 function bindCards() {
   document.querySelectorAll("#list .copy").forEach((b) => {
@@ -803,6 +841,7 @@ function renderAll() {
   renderHero();
   renderControls();
   renderList();
+  renderArchive();
   renderTips();
   renderGuide();
   renderFooter();
