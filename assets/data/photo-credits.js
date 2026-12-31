@@ -271,5 +271,21 @@ window.NMR_CREDIT = {
  "jp:family-10": {
   "label": "패밀리마트 공식",
   "page": "https://www.family.co.jp/goods/dessert/1955620.html"
+ },
+ "jp:lawson-12": {
+  "label": "로손 공식",
+  "page": "https://www.lawson.co.jp/lab/uchicafe/art/1535449_4787.html"
+ },
+ "jp:lawson-13": {
+  "label": "로손 공식",
+  "page": "https://www.lawson.co.jp/lab/uchicafe/art/1535449_4787.html"
+ },
+ "jp:seven-14": {
+  "label": "세븐일레븐 공식",
+  "page": "https://www.sej.co.jp/products/a/item/114007/"
+ },
+ "jp:seven-15": {
+  "label": "세븐일레븐 공식",
+  "page": "https://www.sej.co.jp/products/a/item/450106/"
  }
 };
